@@ -28,7 +28,7 @@ redirect_from:
     <div><dt>Feb 2026</dt><dd>Our <a href="https://arxiv.org/abs/2602.15721">LSMART preprint</a> is available, with an <a href="https://smart-mapf.github.io/lifelong-smart/">open-source simulator and documentation</a>.</dd></div>
     <div><dt>Aug 2025</dt><dd>Joined the ARCS Lab at Carnegie Mellon to work on lifelong multi-agent path finding.</dd></div>
     <div><dt>May 2025</dt><dd>Started my summer research at MIT on large-scale coordination.</dd></div>
-    <div><dt>May 2024</dt><dd>Started my Summer Undergraduate Research Fellowship (SURF) at CMU’s AirLab, studying multi-UAV control and coordination. I was one of five freshmen selected for SURF.</dd></div>
+    <div><dt>May 2024</dt><dd>Started my Summer Undergraduate Research Fellowship (SURF) at Carnegie Mellon University, studying multi-UAV control and coordination.</dd></div>
     <div><dt>Jun 2021</dt><dd>Our paper, <a href="{{ '/projects/meta-protonet/' | relative_url }}">Learning to Learn Semantic Factors in Heterogeneous Image Classification</a>, appeared at ALVR, a NAACL 2021 workshop.</dd></div>
     <div><dt>Sep 2020</dt><dd>Invited to give a talk on <a href="https://www.researchgate.net/publication/350781171_Hypergraph_based_graph_neural_network_for_literature_discovery">Hypergraph based graph neural network for literature discovery</a> at the <a href="https://graphkr.github.io/">GKR workshop at ECAI 2020</a>.</dd></div>
   </dl>
