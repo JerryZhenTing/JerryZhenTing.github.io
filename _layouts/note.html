@@ -1,0 +1,16 @@
+---
+layout: academic
+---
+<article class="note-article">
+  <header class="note-header">
+    <a class="notes-back" href="{{ '/year-archive/' | relative_url }}">All puzzles &amp; notes</a>
+    <div class="note-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>{% for tag in page.tags %}<span>{{ tag | capitalize }}</span>{% endfor %}</div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="note-deck">{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <div class="note-body">{{ content }}</div>
+  <nav class="note-pagination" aria-label="More notes">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>Earlier note</span>{{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span>Later note</span>{{ page.next.title | escape }}</a>{% endif %}
+  </nav>
+</article>

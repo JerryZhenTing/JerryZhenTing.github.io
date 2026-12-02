@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.home %}{{ site.name }}{% else %}{{ page.title }} | {{ site.name }}{% endif %}</title>
+  <title>{% if page.home %}{{ site.name | escape }}{% else %}{{ page.title | escape }} | {{ site.name | escape }}{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description | strip_html | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+  {% if page.math %}<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>{% endif %}
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>

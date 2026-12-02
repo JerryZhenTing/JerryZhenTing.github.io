@@ -1,19 +1,26 @@
 ---
-layout: archive
+layout: academic
 permalink: /year-archive/
-title: "Blog posts"
-author_profile: true
+title: "Puzzles & notes"
+description: "A collection of mathematical puzzles, thought experiments, and notes by ZhenTing Liu."
 redirect_from:
   - /wordpress/blog-posts/
 ---
 
-{% include base_path %}
-{% capture written_year %}'None'{% endcapture %}
-{% for post in site.posts %}
-  {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
-  {% if year != written_year %}
-    <h2 id="{{ year | slugify }}" class="archive__subtitle">{{ year }}</h2>
-    {% capture written_year %}{{ year }}{% endcapture %}
-  {% endif %}
-  {% include archive-single.html %}
+<header class="notes-header">
+  <p class="eyebrow">Beyond research</p>
+  <h1>Puzzles &amp; notes</h1>
+  <p>A collection of problems worth thinking about, mathematical detours, and occasional notes.</p>
+</header>
+
+{% assign years = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+{% for year in years %}
+<section class="notes-year" aria-labelledby="year-{{ year.name }}">
+  <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
+  <div class="notes-list">
+    {% for post in year.items %}
+      {% include note-card.html %}
+    {% endfor %}
+  </div>
+</section>
 {% endfor %}

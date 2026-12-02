@@ -89,6 +89,6 @@ redirect_from:
 
 <section class="section" aria-labelledby="elsewhere-title">
   <h2 id="elsewhere-title">Outside Research</h2>
-  <p>I enjoy piano, golf, snowboarding, flying, and solving Jane Street puzzles. I have a motor glider license and share puzzles and solutions in my <a href="{{ '/year-archive/' | relative_url }}">puzzles &amp; notes</a>.</p>
+  <p>I enjoy piano, golf, snowboarding, flying, rock climbing, and puzzles. I have a motor glider license and share puzzles and solutions in my <a href="{{ '/year-archive/' | relative_url }}">puzzles &amp; notes</a>.</p>
   <p>I’ve also worked on nonprofit initiatives including Voice and Airsave, and previously interned at Tesla in machine learning and worked on frontend development at Matterverse.</p>
 </section>

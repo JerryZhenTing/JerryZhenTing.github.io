@@ -556,3 +556,182 @@ code{
     scroll-behavior:auto
   }
 }
+
+/* Puzzles archive and reading pages share the academic site's palette. */
+.notes-header{
+  max-width:650px;
+  margin:0 0 48px;
+}
+.notes-header h1{
+  margin:12px 0 16px;
+  font-size:38px;
+  letter-spacing:-.7px;
+}
+.notes-header>p:last-child{
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.7;
+}
+.notes-year{
+  display:grid;
+  grid-template-columns:80px minmax(0,1fr);
+  gap:28px;
+  margin-top:36px;
+}
+.notes-year>h2{
+  margin:0;
+  padding-top:21px;
+  font-size:18px;
+  color:var(--green);
+}
+.notes-list{
+  min-width:0;
+  border-top:1px solid var(--line);
+}
+.note-card{
+  padding:22px 0 25px;
+  border-bottom:1px solid var(--line);
+}
+.note-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+}
+.note-meta span{
+  border-left:1px solid #d6dfda;
+  padding-left:16px;
+  color:#537768;
+}
+.note-card h3{
+  font-size:21px;
+  font-weight:500;
+  margin:10px 0 8px;
+  line-height:1.4;
+}
+.note-card h3 a{
+  color:var(--ink);
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+}
+.note-card h3 a:hover{
+  color:var(--link);
+}
+.note-card p{
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.65;
+  margin:0;
+}
+.note-article{
+  max-width:710px;
+  margin:0 auto;
+}
+.notes-back{
+  display:inline-block;
+  font-size:14px;
+  margin-bottom:32px;
+}
+.note-header{
+  border-bottom:1px solid var(--line);
+  padding-bottom:28px;
+  margin-bottom:30px;
+}
+.note-header h1{
+  font-size:36px;
+  letter-spacing:-.6px;
+  line-height:1.2;
+  margin:15px 0;
+}
+.note-deck{
+  font-size:18px;
+  line-height:1.6;
+  color:var(--muted);
+  margin:0;
+}
+.note-body{
+  font-size:17px;
+  line-height:1.85;
+  overflow-wrap:anywhere;
+}
+.note-body>p{
+  margin-bottom:24px;
+}
+.note-body h2,.note-body h3{
+  margin-top:34px;
+}
+.note-body a{
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.note-body img{
+  display:block;
+  max-width:100%;
+  height:auto;
+  margin:26px auto;
+  border-radius:4px;
+}
+.note-body blockquote{
+  border-left:3px solid var(--green);
+  padding:4px 0 4px 20px;
+  margin:24px 0;
+  color:var(--muted);
+}
+.note-body ul,.note-body ol{
+  padding-left:25px;
+}
+.note-body li{
+  margin:8px 0;
+}
+.note-body pre{
+  overflow-wrap:normal;
+}
+.solution-disclosure{
+  border:1px solid #dce7e1;
+  border-radius:7px;
+  padding:0;
+  margin-top:28px;
+  overflow:hidden;
+}
+.solution-disclosure summary{
+  padding:15px 20px;
+  background:#f7faf8;
+  color:#35684d;
+  font-size:16px;
+}
+.solution-disclosure[open] summary{
+  border-bottom:1px solid #dce7e1;
+}
+.solution-content{
+  padding:4px 16px;
+}
+.note-pagination{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:24px;
+  margin-top:54px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+}
+.note-pagination a{
+  font-size:16px;
+}
+.note-pagination span{
+  display:block;
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:7px;
+}
+@media(max-width:600px){
+  .notes-header{margin-bottom:34px}
+  .notes-header h1{font-size:32px}
+  .notes-year{grid-template-columns:1fr;gap:14px;margin-top:30px}
+  .notes-year>h2{padding-top:0}
+  .note-card{padding:20px 0}
+  .note-header h1{font-size:30px}
+  .note-deck{font-size:17px}
+  .note-body{font-size:16px;line-height:1.8}
+  .notes-back{margin-bottom:25px}
+}

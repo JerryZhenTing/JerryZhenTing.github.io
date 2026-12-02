@@ -1,0 +1,5 @@
+<article class="note-card">
+  <div class="note-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %d' }}</time><span>{{ post.tags | first | default: 'Note' | capitalize }}</span>{% if post.work_in_progress %}<span>In progress</span>{% endif %}</div>
+  <h3><a href="{{ post.url | relative_url }}">{{ post.title | default: 'Untitled note' | escape }}</a></h3>
+  {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+</article>
