@@ -21,7 +21,7 @@ repository               : "JerryZhenTing/JerryZhenTing.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "image0.jpg"
   name             : #"Your Sidebar Name"
   pronouns         : # example: "she/her"  
   bio              : "Undergrad @CMU"
@@ -148,6 +148,8 @@ include:
   - _pages
   - files
 exclude:
+  - _pages/cv.md
+  - files/Resume.pdf
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

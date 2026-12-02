@@ -1,0 +1,78 @@
+---
+layout: academic
+title: "Learning to Learn Semantic Factors in Heterogeneous Image Classification"
+permalink: /projects/meta-protonet/
+project: true
+description: "Meta-ProtoNet: transferable semantic factors and bilevel optimization for heterogeneous few-shot image classification. ALVR 2021."
+redirect_from:
+  - /publication/2010-10-01-paper-title-number-2
+---
+<header class="project-header">
+  <p class="eyebrow">Meta-ProtoNet · ALVR 2021</p>
+  <h1>Learning to Learn Semantic Factors in Heterogeneous Image Classification</h1>
+  <p class="authors">Boyue Fan &nbsp; · &nbsp; <a href="{{ '/' | relative_url }}">Zhenting Liu</a></p>
+  <p class="project-venue">Second Workshop on Advances in Language and Vision Research<br>June 2021 · Pages 34–38</p>
+  <nav class="project-links" aria-label="Paper resources"><a href="https://aclanthology.org/2021.alvr-1.6.pdf">Read the paper</a><a href="https://aclanthology.org/2021.alvr-1.6/">ACL Anthology</a><a href="#results">Results</a><a href="#citation">BibTeX</a></nav>
+</header>
+
+<div class="takeaway"><p><strong>The idea:</strong> learn reusable visual factors, then adapt them to new recognition tasks with very few labeled examples—even when the training and testing tasks have different classes or domains.</p></div>
+
+<figure class="project-figure">
+  <img src="{{ '/images/meta-protonet-method.png' | relative_url }}" alt="Source tasks adapt the embedding parameters using factorization loss; a held-out target task provides the outer optimization objective." width="780" height="385">
+  <figcaption>Meta-ProtoNet’s bilevel training procedure. Source tasks shape the latent factor space; a held-out target task guides the model toward transferable representations. Diagram from the paper.</figcaption>
+</figure>
+
+<section aria-labelledby="overview">
+  <h2 id="overview">Overview</h2>
+  <p>Few-shot image classification asks a model to recognize new classes from only a handful of labeled examples. A challenge is that training and test tasks can have disjoint label spaces and different visual characteristics.</p>
+  <p>Meta-ProtoNet extends Prototypical Networks with a training procedure that simulates this mismatch. It learns a latent factor space that can adapt to heterogeneous tasks, combining a factorization objective with bilevel optimization.</p>
+</section>
+
+<section aria-labelledby="method">
+  <h2 id="method">How it works</h2>
+  <ol class="method-steps">
+    <li><strong>Simulate a change in classes.</strong> Sample multiple tasks with non-overlapping classes and hold one out as the target task.</li>
+    <li><strong>Learn semantic factors.</strong> Use sigmoid embeddings and an unsupervised entropy-based factorization loss to encourage near-binary representations on the source tasks.</li>
+    <li><strong>Optimize for transfer.</strong> Evaluate the adapted network on the target task, using classification and factorization losses to update the original parameters.</li>
+    <li><strong>Adapt at test time.</strong> Take one gradient step with the factorization loss on a new task, then classify queries using class prototypes in the adapted space.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="results">
+  <h2 id="results">Results</h2>
+  <p>The paper evaluates 5-way, 1-shot and 5-shot classification on miniImageNet, CUB, and SUN, with 15 query examples per class. Results average 2,000 sampled test tasks using a shared four-layer ConvNet backbone and no training data augmentation.</p>
+  <div class="table-scroll" role="region" aria-label="Cross-domain classification results" tabindex="0">
+    <table class="results"><caption>Cross-domain accuracy (%) · reported in Table 1 of the paper</caption><thead><tr><th scope="col">Evaluation task</th><th scope="col">ProtoNet</th><th scope="col">Meta-ProtoNet</th><th scope="col">Gain (pp)</th></tr></thead><tbody><tr><th scope="row">miniImageNet → CUB · 1-shot</th><td>36.60</td><td><strong>40.61</strong></td><td class="improvement">+4.01</td></tr>
+<tr><th scope="row">miniImageNet → CUB · 5-shot</th><td>54.36</td><td><strong>56.12</strong></td><td class="improvement">+1.76</td></tr>
+<tr><th scope="row">miniImageNet → SUN · 1-shot</th><td>46.31</td><td><strong>49.38</strong></td><td class="improvement">+3.07</td></tr>
+<tr><th scope="row">miniImageNet → SUN · 5-shot</th><td>66.21</td><td><strong>68.80</strong></td><td class="improvement">+2.59</td></tr>
+<tr><th scope="row">CUB → miniImageNet · 1-shot</th><td>29.22</td><td><strong>33.58</strong></td><td class="improvement">+4.36</td></tr>
+<tr><th scope="row">CUB → miniImageNet · 5-shot</th><td>38.73</td><td><strong>43.83</strong></td><td class="improvement">+5.10</td></tr></tbody></table>
+  </div>
+  <p class="result-note">Gains are absolute percentage-point differences from the Prototypical Network baseline. These are the paper’s reported experiments, not new runs.</p>
+  <details><summary>See conventional few-shot results</summary>
+    <div class="table-scroll" role="region" aria-label="Conventional classification results" tabindex="0"><table class="results"><caption>Within-dataset accuracy (%) · reported in Table 2 of the paper</caption><thead><tr><th scope="col">Evaluation task</th><th scope="col">ProtoNet</th><th scope="col">Meta-ProtoNet</th><th scope="col">Gain (pp)</th></tr></thead><tbody><tr><th scope="row">miniImageNet · 1-shot</th><td>46.15</td><td><strong>47.87</strong></td><td class="improvement">+1.72</td></tr>
+<tr><th scope="row">miniImageNet · 5-shot</th><td>65.56</td><td><strong>66.05</strong></td><td class="improvement">+0.49</td></tr>
+<tr><th scope="row">CUB · 1-shot</th><td>48.21</td><td><strong>53.30</strong></td><td class="improvement">+5.09</td></tr>
+<tr><th scope="row">CUB · 5-shot</th><td>57.80</td><td><strong>65.37</strong></td><td class="improvement">+7.57</td></tr>
+<tr><th scope="row">SUN · 1-shot</th><td>55.70</td><td><strong>58.79</strong></td><td class="improvement">+3.09</td></tr>
+<tr><th scope="row">SUN · 5-shot</th><td>67.32</td><td><strong>73.90</strong></td><td class="improvement">+6.58</td></tr></tbody></table></div>
+  </details>
+  <p style="margin-top:18px">Meta-ProtoNet improves on the original Prototypical Network across all twelve reported conventional and cross-domain settings. See the <a href="https://aclanthology.org/2021.alvr-1.6.pdf">paper</a> for the full baseline comparisons and experimental details.</p>
+</section>
+
+<section aria-labelledby="citation">
+  <div class="citation-label"><h2 id="citation">Citation</h2><a href="{{ '/files/meta-protonet.bib' | relative_url }}" download>Download BibTeX</a></div>
+  <pre><code>@inproceedings{fan-liu-2021-learning,
+  title = {Learning to Learn Semantic Factors in Heterogeneous Image Classification},
+  author = {Fan, Boyue and Liu, Zhenting},
+  booktitle = {Proceedings of the Second Workshop on Advances in Language and Vision Research},
+  month = jun,
+  year = {2021},
+  address = {Online},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2021.alvr-1.6/},
+  doi = {10.18653/v1/2021.alvr-1.6},
+  pages = {34--38}
+}</code></pre>
+</section>
