@@ -24,7 +24,6 @@ redirect_from:
   <h2 id="news-title">Recent News</h2>
   <dl class="news">
     <div><dt>Jul 2026</dt><dd>Invited to speak to undergraduate researchers in CMU’s Robotics Institute Summer Scholars (RISS) program about my research experience and methods.</dd></div>
-    <div><dt>May 2026</dt><dd>Joined Aven as a software developer intern, working on AI coding agents and LLM infrastructure.</dd></div>
     <div><dt>Feb 2026</dt><dd>Our <a href="https://arxiv.org/abs/2602.15721">LSMART preprint</a> is available, with an <a href="https://smart-mapf.github.io/lifelong-smart/">open-source simulator and documentation</a>.</dd></div>
     <div><dt>Aug 2025</dt><dd>Joined the ARCS Lab at Carnegie Mellon to work on lifelong multi-agent path finding.</dd></div>
     <div><dt>May 2025</dt><dd>Started my summer research at MIT on large-scale coordination.</dd></div>
@@ -89,6 +88,7 @@ redirect_from:
 
 <section class="section" aria-labelledby="elsewhere-title">
   <h2 id="elsewhere-title">Outside Research</h2>
+  <p>Interned at Aven as a software developer, working on AI coding agents and LLM infrastructure.</p>
   <p>I enjoy piano, golf, snowboarding, flying, rock climbing, and puzzles. I have a motor glider license and share puzzles and solutions in my <a href="{{ '/year-archive/' | relative_url }}">puzzles &amp; notes</a>.</p>
   <p>I’ve also worked on nonprofit initiatives including Voice and Airsave, and previously interned at Tesla in machine learning and worked on frontend development at Matterverse.</p>
 </section>
